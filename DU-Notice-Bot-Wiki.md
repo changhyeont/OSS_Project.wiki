@@ -21,22 +21,22 @@ pip install selenium webdriver-manager
 `python
 Download
 코드 복사`
-
-`import datetime
+```
+import datetime 
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
 from webdriver_manager.chrome import ChromeDriverManager
-from selenium.webdriver.common.by import By`
-
+from selenium.webdriver.common.by import By
+```
 ### 2. 함수 정의
 대구대학교 공지사항을 스크래핑하는 함수 get_all_notices를 정의합니다.
 
 `python Download
 코드 복사`
-
-`def get_all_notices():
+```
+def get_all_notices():
     # Chrome 드라이버 설정
-    driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()))`
+    driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()))
 
     today = datetime.date.today().strftime("%Y-%m-%d")
 
@@ -66,6 +66,7 @@ from selenium.webdriver.common.by import By`
     driver.quit()
 
     return all_notices
+```
 ### 3. 함수 실행 및 결과 출력
 함수를 실행하여 오늘 날짜의 공지사항을 가져오고, 그 결과를 출력합니다.
 
@@ -81,20 +82,20 @@ for notice in notices:
     print(notice) 
 ```
 > [!IMPORTANT]
-> * #### 동작 방식<br>
-     - Chrome 드라이버 설정: webdriver.Chrome을 사용하여 Chrome 브라우저를 엽니다.
-     - 오늘 날짜 설정: datetime.date.today()를 사용하여 오늘 날짜를 문자열 형식으로 저장합니다.
-     - 웹 페이지 열기: driver.get을 사용하여 대구대학교 공지사항 페이지를 엽니다.
-     - 공지사항 요소 가져오기: find_elements를 사용하여 모든 공지사항 요소를 가져옵니다.
+>  #### 동작 방식<br>
++ Chrome 드라이버 설정: webdriver.Chrome을 사용하여 Chrome 브라우저를 엽니다.
++ 오늘 날짜 설정: datetime.date.today()를 사용하여 오늘 날짜를 문자열 형식으로 저장합니다.
++ 웹 페이지 열기: driver.get을 사용하여 대구대학교 공지사항 페이지를 엽니다.
++ 공지사항 요소 가져오기: find_elements를 사용하여 모든 공지사항 요소를 가져옵니다.
 > [!TIP]
-> * #### 공지사항 추출<br>
-     - 각 공지사항 요소에서 제목과 링크를 추출합니다.
-     - 공지사항의 날짜가 오늘 날짜와 일치하는지 확인합니다.
-     - 일치하는 공지사항을 리스트에 추가합니다. 
-     - 브라우저 닫기: driver.quit을 사용하여 브라우저를 닫습니다.
-     - 결과 반환: 오늘 날짜의 공지사항을 리스트 형태로 반환합니다. 
+>  #### 공지사항 추출 
+* 각 공지사항 요소에서 제목과 링크를 추출합니다.
+* 공지사항의 날짜가 오늘 날짜와 일치하는지 확인합니다.
+* 일치하는 공지사항을 리스트에 추가합니다. 
+* 브라우저 닫기: driver.quit을 사용하여 브라우저를 닫습니다.
+* 결과 반환: 오늘 날짜의 공지사항을 리스트 형태로 반환합니다. 
 > [!CAUTION]
-> * #### 주의 사항
-     - 이 스크립트는 대구대학교 공지사항 페이지의 구조가 변경될 경우 동작하지 않을 수 있습니다. 페이지 구조가 변경되면 CSS_SELECTOR를 수정해야 합니다. 
-     - 크롬 드라이버가 설치되어 있어야 하며, webdriver-manager 패키지를 사용하여 자동으로 설치할 수 있습니다.
-     - 이 문서를 통해 대구대학교 공지사항 스크래핑 스크립트의 사용법과 동작 방식을 이해할 수 있습니다. 스크립트의 수정이나 확장이 필요할 경우, 위의 설명을 참고하여 적절히 수정하세요.
+>  #### 주의 사항
+- 이 스크립트는 대구대학교 공지사항 페이지의 구조가 변경될 경우 동작하지 않을 수 있습니다. 페이지 구조가 변경되면 CSS_SELECTOR를 수정해야 합니다. 
+- 크롬 드라이버가 설치되어 있어야 하며, webdriver-manager 패키지를 사용하여 자동으로 설치할 수 있습니다.
+- 이 문서를 통해 대구대학교 공지사항 스크래핑 스크립트의 사용법과 동작 방식을 이해할 수 있습니다. 스크립트의 수정이나 확장이 필요할 경우, 위의 설명을 참고하여 적절히 수정하세요.
