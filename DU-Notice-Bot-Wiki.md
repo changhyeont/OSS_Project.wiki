@@ -29,7 +29,7 @@ from webdriver_manager.chrome import ChromeDriverManager
 from selenium.webdriver.common.by import By
 ```
 ### 2. 함수 정의
-대구대학교 공지사항을 스크래핑하는 함수 get_all_notices를 정의합니다.
+대구대학교 공지사항을 스크래핑하는 함수 get_today_notices를 정의합니다.
 
 `python Download
 코드 복사`
@@ -89,7 +89,7 @@ def get_today_notices():
 Download
 코드 복사`
 #### 모든 공지사항 가져오기
-`notices = get_all_notices()`
+`notices = get_today_notices()`
 
 > ## 결과 출력
 ``` 
