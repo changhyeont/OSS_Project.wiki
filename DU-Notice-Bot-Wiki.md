@@ -34,45 +34,60 @@ from selenium.webdriver.common.by import By
 `python Download
 코드 복사`
 ```
-def get_all_notices():
-    # Chrome 드라이버 설정
-    driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()))
-
+def get_today_notices():
+    # 현재 날짜를 'YYYY-MM-DD' 형식으로 가져옵니다.
     today = datetime.date.today().strftime("%Y-%m-%d")
-
-    # 원하는 URL 열기
-    driver.get('https://www.daegu.ac.kr/article/DG159/list?pageIndex=1&')
-
-    # 모든 공지사항 요소 가져오기
-    notice_elements = driver.find_elements(By.CSS_SELECTOR, '#sub_contents > div > table > tbody > tr')
     
-    # 공지사항을 담을 리스트 초기화
-    all_notices = []
+    # 대구대학교 공지사항 웹페이지의 URL
+    url = 'https://www.daegu.ac.kr/article/DG159/list?pageIndex=1&'
+    # 해당 URL에서 HTML 페이지를 가져옵니다.
+    response = requests.get(url)
+    # BeautifulSoup 객체를 생성하여 HTML을 파싱합니다.
+    soup = BeautifulSoup(response.text, 'html.parser')
+    
+    # 오늘 날짜에 해당하는 공지사항을 저장할 리스트
+    today_notices = []
+    
+    # 공지사항 목록을 선택합니다.
+    notice_elements = soup.select('#sub_contents > div > table > tbody > tr')
 
-    # 각 공지사항 요소에서 제목과 링크 추출하여 리스트에 추가
+    # 공지사항 각각에 대하여 반복합니다.
     for idx, element in enumerate(notice_elements, start=1):
-        if idx <= 12:  # 12번째 공지사항은 리스트에 추가하지 않음
+        # 처음 12개는 무시합니다 (헤더나 기타 부분일 수 있음)
+        if idx <= 12:
             continue
-        title_element = element.find_element(By.CSS_SELECTOR, 'td.list_left > a')
-        date_element = element.find_element(By.CSS_SELECTOR, 'td:nth-child(3)')  # 공지사항의 날짜 요소 선택
+        # 제목 요소를 선택합니다.
+        title_element = element.select_one('td.list_left > a')
+        # 날짜 요소를 선택합니다.
+        date_element = element.select_one('td:nth-child(5)')
+        # 제목 텍스트를 정리합니다.
         title = title_element.text.strip()
-        date = date_element.text.strip()
-        link = title_element.get_attribute('href')
+        title = re.sub(r'[\n\t\r]+', ' ', title)
+        # 날짜 텍스트를 정리합니다.
+        date = date_intext.strip()
+        # 자바스크립트 onclick 속성에서 고유 번호를 추출합니다.
+        onclick = title_element.get('onclick', "")
+        onclick_number = re.sub(r'[^0-9]', '', onclick)
+        # 공지사항 상세 페이지 링크를 생성합니다.
+        link = f"https://www.daegu.ac.kr/article/DG159/detail/{onclick_number}"
 
-        if date == today:
-            all_notices.append({'number': idx, 'title': title, 'link': link})
+        # 공지사항의 날짜가 오늘 날짜와 같은 경우만 리스트에 추가합니다.
+        if today == date:
+            notice_text = f"{title} - {link}"
+            summary = get_summary(notice_text)
+            today_notices.append({'date': date, 'title': title, 'link': link, 'summary': summary})
     
-    # 브라우저 닫기
-    driver.quit()
+    # 최신 공지사항부터 보이도록 리스트를 뒤집습니다.
+    today_notices.reverse()
+    return today_notices
 
-    return all_notices
 ```
 ### 3. 함수 실행 및 결과 출력
 함수를 실행하여 오늘 날짜의 공지사항을 가져오고, 그 결과를 출력합니다.
 
-python
+`python
 Download
-코드 복사
+코드 복사`
 #### 모든 공지사항 가져오기
 `notices = get_all_notices()`
 
